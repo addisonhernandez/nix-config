@@ -3,14 +3,12 @@
 # The devShells definitions can be found in ./modules/flake/devShells.nix
 let
   lock = builtins.fromJSON (builtins.readFile ./flake.lock);
-  nodeName = lock.nodes.root.inputs.flake-compat;
+  inherit (lock.nodes.${lock.nodes.root.inputs.flake-compat}) locked;
   flake-compat = fetchTarball {
     url =
-      lock.nodes.${nodeName}.locked.url
-        or "https://github.com/edolstra/flake-compat/archive/${
-          lock.nodes.${nodeName}.locked.rev
-        }.tar.gz";
-    sha256 = lock.nodes.${nodeName}.locked.narHash;
+      locked.url
+        or "https://github.com/edolstra/flake-compat/archive/${locked.rev}.tar.gz";
+    sha256 = locked.narHash;
   };
 in
 (import flake-compat { src = ./.; }).shellNix
