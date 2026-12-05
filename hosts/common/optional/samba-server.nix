@@ -21,7 +21,7 @@ in
           "server string" = "Homelab Samba shares";
           "hosts allow" = spaceSeparate outputs.hostnames;
           "interfaces" = spaceSeparate [
-            "enp*" # ethernet
+            "en*" # ethernet
             "wlp*" # wifi
             "tailscale*"
           ];
