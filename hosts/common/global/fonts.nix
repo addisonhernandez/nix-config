@@ -24,7 +24,7 @@
       joypixels # requires manually accepting an unfree license
 
       # math
-      fira-math
+      # fira-math # Broken 28 Dec 2026
       lmmath
 
       # CJK
